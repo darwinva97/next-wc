@@ -1,36 +1,84 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# NextWC - Tienda Online con Next.js + WooCommerce
 
-## Getting Started
+Tienda online headless construida con **Next.js 16** y **WooCommerce REST API**.
 
-First, run the development server:
+## Requisitos
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+- Node.js 18+
+- pnpm
+- WordPress local con WooCommerce instalado (ej. `http://next-wp.local`)
+
+## Configuracion de WordPress
+
+1. En `wp-config.php` agregar (necesario para entornos sin HTTPS):
+
+```php
+define( 'WP_ENVIRONMENT_TYPE', 'local' );
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+2. En WordPress admin ir a **Usuarios > Perfil > Contrasenas de aplicacion** y crear una nueva.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Instalacion
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+pnpm install
+```
 
-## Learn More
+## Variables de entorno
 
-To learn more about Next.js, take a look at the following resources:
+Crear `.env.local` en la raiz del proyecto:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```env
+NEXT_PUBLIC_WORDPRESS_URL=http://next-wp.local
+WP_APP_USER=admin
+WP_APP_PASSWORD=xxxx xxxx xxxx xxxx xxxx xxxx
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- `NEXT_PUBLIC_WORDPRESS_URL`: URL de tu WordPress
+- `WP_APP_USER`: Usuario de WordPress
+- `WP_APP_PASSWORD`: Contrasena de aplicacion generada en WordPress
 
-## Deploy on Vercel
+## Desarrollo
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```bash
+pnpm dev
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Abre [http://localhost:3000](http://localhost:3000).
+
+## Estructura del proyecto
+
+```
+src/
+  app/
+    page.tsx                  # Landing page
+    layout.tsx                # Layout global con navbar y footer
+    not-found.tsx             # Pagina 404
+    products/
+      page.tsx                # Listado de productos con filtros
+      [slug]/page.tsx         # Detalle de producto
+    categories/
+      page.tsx                # Listado de categorias
+      [slug]/page.tsx         # Productos por categoria
+  components/
+    product-card.tsx          # Tarjeta de producto reutilizable
+  lib/
+    woocommerce.ts            # Cliente API de WooCommerce
+```
+
+## Paginas
+
+| Ruta | Descripcion |
+|------|-------------|
+| `/` | Landing con hero, categorias destacadas y productos recientes |
+| `/products` | Listado con filtro por categoria y ordenamiento |
+| `/products/[slug]` | Detalle de producto con galeria, atributos y relacionados |
+| `/categories` | Grid de todas las categorias |
+| `/categories/[slug]` | Productos de una categoria especifica |
+
+## Tech Stack
+
+- **Next.js 16** (App Router, Server Components)
+- **Tailwind CSS 4**
+- **WooCommerce REST API v3**
+- **TypeScript**
